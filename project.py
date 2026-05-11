@@ -1,0 +1,22 @@
+import pandas as pd 
+import matplotlib.pyplot as plt 
+import seaborn as sns
+df=pd.read_csv("data/tested.csv")
+print(df.head())
+print("\nMissing Values:\n")
+print(df.isnull().sum())
+df['Age'].fillna(df['Age'].mean(),inplace=True)
+df.drop_duplicates(inplace=True)
+df.to_csv("data/cleaned_titanic.csv",index=False)
+sns.countplot(x='Survived',data=df)
+plt.title("Survival Count")
+plt.savefig("images/survival_count.png")
+plt.show()
+sns.countplot(x='Sex',data=df)
+plt.title("Gender Distribution")
+plt.savefig("images/gender_distribution.png")
+plt.show()
+sns.histplot(df['Age'],bins=20)
+plt.title("Age Distribution")
+plt.savefig("images/age_distribution.png")
+print("\nProject Completed Successfully")
